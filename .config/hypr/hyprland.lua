@@ -21,6 +21,7 @@ hl.monitor({
 	scale = "1",
 	bitdepth = 10,
 	vrr = 0,
+	supports_hdr = -1,
 	--cm = "hdr",
 	--sdr_min_luminance = 0.0002,
 	--sdr_max_luminance = 203,
@@ -201,9 +202,9 @@ hl.config({
 		wobble = {
 			enabled = true,
 			mesh = 32,
-			mass = 0.04,
-			damping = 0.666,
-			stiffness = 33,
+			mass = 0.033,
+			damping = 0.777,
+			stiffness = 35,
 			intensity = 0.666,
 			value_epsilon = 0.25,
 			velocity_epsilon = 3,
@@ -379,7 +380,7 @@ hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
 hl.bind("SUPER + D", hl.dsp.exec_cmd('hyprctl notify -1 2000 "rgb(ab1eff)" "$(date)"'))
 
-local opacity_levels = { "0.7", "0.5", "0.4", "0.2", "1.0" }
+local opacity_levels = { "0.7", "0.5", "0.4", "0.2", "0.07", "1.0" }
 local window_opacity_indices = {}
 
 hl.bind("SUPER + SHIFT + D", function()
