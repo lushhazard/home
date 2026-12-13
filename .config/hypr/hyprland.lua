@@ -158,8 +158,8 @@ hl.config({
 		},
 
 		blur = {
-			enabled = false,
-			size = 5,
+			enabled = true,
+			size = 7,
 			passes = 3,
 			vibrancy = 0.1696,
 
@@ -200,7 +200,7 @@ hl.config({
 		--	enabled = true,
 		--},
 		wobble = {
-			enabled = true,
+			enabled = false,
 			mesh = 32,
 			mass = 0.033,
 			damping = 0.777,
@@ -406,6 +406,36 @@ hl.bind("SUPER + SHIFT + D", function()
 	window_opacity_indices[win_address] = next_idx
 end)
 
+local game_mode = false
+
+hl.bind("SUPER + F1", function()
+	if game_mode then
+		hl.dispatch(hl.dsp.reload_config())
+		return
+	end
+
+	hl.config({
+		general = {
+			gaps_in = 0,
+			gaps_out = 0,
+			border_size = 0,
+		},
+
+		animations = {
+			enabled = false,
+		},
+
+		decoration = {
+			shadow = { enabled = false },
+			blur = { enabled = false },
+			rounding = 0,
+			wobble = { enabled = false },
+		},
+	})
+
+	game_mode = true
+end)
+
 hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("discord"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("steam"))
 hl.bind(
@@ -429,12 +459,6 @@ hl.bind(
 hl.bind(
 	"SUPER + PRINT ",
 	hl.dsp.exec_cmd(
-		'echo 2 | wf-recorder -a -r 60 -g "0,0 0x0" -f ~/rec/recording_$(date +"%Y-%m-%d_%H:%M:%S.mp4") & hyprctl notify -1 3000 "rgb(ffff22)" "画面の録画を開始しました"'
-	)
-)
-hl.bind(
-	"SUPER + CTRL + PRINT",
-	hl.dsp.exec_cmd(
 		'wf-recorder -a -r 60 -g "$(slurp)" -f ~/rec/recording_$(date +"%Y-%m-%d_%H:%M:%S.mp4") & hyprctl notify -1 3000 "rgb(ffff22)" "画面の一部の録画を開始しました"'
 	)
 )
@@ -445,7 +469,6 @@ hl.bind(
 	)
 )
 hl.bind("SUPER + W", hl.dsp.exec_cmd('foot --title=ytdrag -e fish -ic "ytdrag (wl-paste)"'))
-hl.bind("SUPER + F1", hl.dsp.exec_cmd("~/.config/hypr/gamemode.sh"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))

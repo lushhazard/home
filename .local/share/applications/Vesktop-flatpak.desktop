@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Vesktop (Flatpak)
+Comment=vencord vesktop chromium browser discord
+Exec=flatpak run dev.vencord.Vesktop --disable-features=WebRtcAllowInputVolumeAdjustment
+Terminal=false
+Type=Application
+Categories=Web;
